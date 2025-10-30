@@ -1,0 +1,246 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.slider-section {
+    position: relative;
+    margin-bottom: 80px;
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    color: #3498db;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 80px;
+    height: 2px;
+    background: #3498db;
+}
+
+.swiper {
+    width: 100%;
+    height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.swiper-wrapper {
+    transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.swiper-slide {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 30px;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+    transition: all 0.3s ease;
+}
+
+.swiper-slide:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.swiper-slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+}
+
+.slide-icon {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    color: #3498db;
+    transition: transform 0.3s ease;
+}
+
+.swiper-slide:hover .slide-icon {
+    transform: scale(1.1);
+}
+
+.slide-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.slide-text {
+    font-size: 1rem;
+    color: #7f8c8d;
+    margin-bottom: 20px;
+    max-width: 80%;
+}
+
+.slide-btn {
+    display: inline-block;
+    padding: 10px 25px;
+    background: #3498db;
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    border: 2px solid #3498db;
+}
+
+.slide-btn:hover {
+    background: transparent;
+    color: #3498db;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+}
+
+.swiper-pagination {
+    bottom: 0px !important;
+}
+
+.swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    background: #bdc3c7;
+    opacity: 1;
+    transition: all 0.3s ease;
+}
+
+.swiper-pagination-bullet-active {
+    background: #3498db;
+    transform: scale(1.2);
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+    font-size: 1.2rem;
+    color: #3498db;
+    font-weight: bold;
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+    background: #3498db;
+    transform: scale(1.1);
+}
+
+.swiper-button-prev:hover::after,
+.swiper-button-next:hover::after {
+    color: white;
+}
+
+@media (max-width: 1199px) {
+    .swiper {
+        height: auto;
+    }
+
+    .swiper-wrapper {
+        transform: translate3d(0px, 0px, 0px) !important;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .swiper-slide {
+        width: 100% !important;
+        margin-right: 0 !important;
+        opacity: 1 !important;
+    }
+
+    .swiper-pagination,
+    .swiper-button-prev,
+    .swiper-button-next {
+        display: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .slider-section {
+        padding: 20px;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .slide-title {
+        font-size: 1.3rem;
+    }
+
+    .slide-text {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .slider-section {
+        padding: 15px;
+        margin-bottom: 50px;
+    }
+
+    .slide-icon {
+        font-size: 2.8rem;
+    }
+
+    .slide-title {
+        font-size: 1.2rem;
+    }
+
+    .slide-text {
+        font-size: 0.85rem;
+        max-width: 95%;
+    }
+
+    .slide-btn {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+    }
+}
